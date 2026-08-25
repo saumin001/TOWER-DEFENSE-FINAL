@@ -74,7 +74,8 @@ public class StatModifierZone : EffectZone
     public void Init(
         float speed,
         float hp,
-        int maxAffected)
+        int maxAffected,
+        Sprite itemSprite = null)
     {
         speedModifier = speed;
         hpModifier = hp;
@@ -83,7 +84,7 @@ public class StatModifierZone : EffectZone
             maxAffected
         );
 
-        UpdateVisual();
+        SetItemSprite(itemSprite);
     }
 
     // =========================================================
@@ -153,6 +154,25 @@ public class StatModifierZone : EffectZone
             zoneRenderer.color =
                 mixedColor;
         }
+    }
+
+    /// <summary>
+    /// Item prefab dùng sprite riêng để người chơi biết chính xác hiệu ứng trước
+    /// khi quái chạm vào. Không có sprite thì giữ màu vùng hiệu ứng cũ.
+    /// </summary>
+    private void SetItemSprite(Sprite itemSprite)
+    {
+        if (zoneRenderer == null)
+            return;
+
+        if (itemSprite == null)
+        {
+            UpdateVisual();
+            return;
+        }
+
+        zoneRenderer.sprite = itemSprite;
+        zoneRenderer.color = Color.white;
     }
 
     // =========================================================

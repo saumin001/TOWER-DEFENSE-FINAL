@@ -15,7 +15,8 @@ public class EffectZoneSpawner : MonoBehaviour
     [SerializeField] private int maxActiveZones = 2;
 
     [Header("Effect")]
-    [SerializeField] private int maxAffectedEnemies = 4;
+    [Tooltip("Item sẽ bị tiêu thụ ngay khi đủ số quái này chạm vào.")]
+    [Min(1)] [SerializeField] private int maxAffectedEnemies = 1;
 
     [Header("Speed")]
     [Range(0f, 1f)][SerializeField] private float slowPercent = 0.3f;
@@ -24,6 +25,12 @@ public class EffectZoneSpawner : MonoBehaviour
     [Header("HP")]
     [Range(0f, 1f)][SerializeField] private float damagePercent = 0.3f;
     [Range(0f, 1f)][SerializeField] private float healPercent = 0.3f;
+
+    [Header("Item Sprites")]
+    [SerializeField] private Sprite healItemSprite;
+    [SerializeField] private Sprite damageItemSprite;
+    [SerializeField] private Sprite speedItemSprite;
+    [SerializeField] private Sprite slowItemSprite;
 
     private readonly List<StatModifierZone> activeZones = new();
     private readonly Dictionary<int, StatModifierZone> occupied = new();
@@ -107,13 +114,26 @@ public class EffectZoneSpawner : MonoBehaviour
 
         float speed = 0f;
         float hp = 0f;
+        Sprite itemSprite = null;
 
         switch (type)
         {
-            case ZoneType.Slow: speed = -slowPercent; break;
-            case ZoneType.Speed: speed = speedPercent; break;
-            case ZoneType.Damage: hp = -damagePercent; break;
-            case ZoneType.Heal: hp = healPercent; break;
+            case ZoneType.Slow:
+                speed = -slowPercent;
+                itemSprite = slowItemSprite;
+                break;
+            case ZoneType.Speed:
+                speed = speedPercent;
+                itemSprite = speedItemSprite;
+                break;
+            case ZoneType.Damage:
+                hp = -damagePercent;
+                itemSprite = damageItemSprite;
+                break;
+            case ZoneType.Heal:
+                hp = healPercent;
+                itemSprite = healItemSprite;
+                break;
         }
 
         StatModifierZone zone = Instantiate(
@@ -122,7 +142,7 @@ public class EffectZoneSpawner : MonoBehaviour
             Quaternion.identity
         );
 
-        zone.Init(speed, hp, maxAffectedEnemies);
+        zone.Init(speed, hp, maxAffectedEnemies, itemSprite);
 
         activeZones.Add(zone);
         occupied[checkpointIndex] = zone;

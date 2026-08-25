@@ -18,6 +18,9 @@ public class TowerSlot : MonoBehaviour
     [Tooltip("Màu khi rê chuột vào mà không đủ tiền.")]
     [SerializeField] private Color cannotAffordColor = new Color(1f, 0.5f, 0.5f);
 
+    [Tooltip("Màu khi đang chọn xẻng và rê chuột lên tháp có thể phá.")]
+    [SerializeField] private Color demolitionHighlightColor = new Color(1f, 0.32f, 0.22f);
+
     [Header("Vùng bấm")]
     [Tooltip("Bán kính tính là bấm trúng đế này (unit).")]
     [SerializeField] private float clickRadius = 0.5f;
@@ -59,6 +62,13 @@ public class TowerSlot : MonoBehaviour
         SetHighlight(false, true);
     }
 
+    /// <summary>Giải phóng đế sau khi tháp bị phá để có thể xây lại.</summary>
+    public void ClearBuiltTower()
+    {
+        BuiltTower = null;
+        SetHighlight(false, true);
+    }
+
     /// <summary>Tô màu đế khi người chơi đang chọn mua và rê chuột lên.</summary>
     public void SetHighlight(bool active, bool canAfford)
     {
@@ -72,6 +82,16 @@ public class TowerSlot : MonoBehaviour
         }
 
         slotRenderer.color = canAfford ? highlightColor : cannotAffordColor;
+    }
+
+    public void SetDemolitionHighlight(bool active)
+    {
+        if (slotRenderer == null)
+            return;
+
+        slotRenderer.color = active && !IsEmpty
+            ? demolitionHighlightColor
+            : normalColor;
     }
 
     private void OnDrawGizmosSelected()

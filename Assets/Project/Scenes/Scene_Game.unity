@@ -1376,11 +1376,15 @@ MonoBehaviour:
   effectZonePrefab: {fileID: 5004889085468804064, guid: feadb515749c0f94ba1c60bf7dfe7cb6, type: 3}
   spawnInterval: 5
   maxActiveZones: 2
-  maxAffectedEnemies: 4
+  maxAffectedEnemies: 1
   slowPercent: 0.3
-  speedPercent: 0.3
+  speedPercent: 0.6
   damagePercent: 0.3
-  healPercent: 0.3
+  healPercent: 0.6
+  healItemSprite: {fileID: -2809241427531471351, guid: 26b3ec8249f8ef04eab522811b5e98b1, type: 3}
+  damageItemSprite: {fileID: 7049998107335797960, guid: 26b3ec8249f8ef04eab522811b5e98b1, type: 3}
+  speedItemSprite: {fileID: -1618991884867497617, guid: 26b3ec8249f8ef04eab522811b5e98b1, type: 3}
+  slowItemSprite: {fileID: 6277531578926544815, guid: 26b3ec8249f8ef04eab522811b5e98b1, type: 3}
 --- !u!4 &378712872
 Transform:
   m_ObjectHideFlags: 0
@@ -1588,7 +1592,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 20}
-  m_SizeDelta: {x: 720, y: 170}
+  m_SizeDelta: {x: 960, y: 170}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &427684502
 MonoBehaviour:
@@ -6531,6 +6535,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildManager
   towerPrefab: {fileID: 3669357051096071787, guid: dd09e47aaa6b08e479defc597dcc4635, type: 3}
   gameCamera: {fileID: 519420031}
+  demolishIcon: {fileID: -8932834047864296854, guid: c4d902051cde978489e53a4941e315ab, type: 3}
 --- !u!114 &1980953081
 MonoBehaviour:
   m_ObjectHideFlags: 0
